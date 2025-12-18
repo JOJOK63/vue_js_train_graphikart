@@ -1,79 +1,78 @@
 <template>
-  <h1>todolist</h1>
-  <div class="option-bar">
-    <form v-on:submit.prevent="addTask">
-      <input type="text" v-model="newTask" placeholder="nouvelle tâche" />
-      {{ newTask }}
-      <button>add</button>
-    </form>
-    <div>
-      <input type="checkbox" />
-    </div>
+  <h1>Todo</h1>
+
+
+  <form @submit.prevent="addTodo">
+    <input type="text" v-model="newTodo"/> {{ newTodo }}
+    <button type="submit"> clic</button>
+    A faire <input type="checkbox" name="display-done-only" id="" v-model="onlyDone">
+  </form>
+  <div v-if="todolist.length === 0">
+    pas de todo
   </div>
-  <div>
-    <div v-if="todolist.length > 0" v-for="task in todolist" :key="task.title">
-      <ul class="list-line"">
-        <li>{{ task.title }}</li>
-        <li>{{ task.completed }}</li>
-        <li>{{ task.date }}</li>
-        <input type="checkbox" :checked="setDone"/>
+
+  <div v-else>
+    <div v-for="todo in todolist" :key="todo.id">
+      <ul v-show="!onlyDone || todo.completed"
+          :style="{ display: 'flex' }"
+          :class="{ done: todo.completed }">
+        <li class="list-style">{{ todo.id }}</li>
+        <li class="list-style">{{ todo.title }}</li>
+        <li class="list-style">{{ todo.completed ? '✔️' : '❌' }}</li>
+        <li class="list-style">{{ todo.date }}</li>
+        <li><input type="checkbox" name="done" id="done" v-model="todo.completed">done</li>
       </ul>
     </div>
-    <div v-else>Aucune tâche à réaliser</div>
   </div>
+
 </template>
 
-<script setup>
-import { ref } from "vue";
 
-var todolist = ref([
+<script setup>
+import {ref} from "vue";
+
+const todolist = ref([
   {
+    id: 1,
     title: "faire des cases à cocher",
     completed: false,
-    date: 29051992,
+    date: "29/05/1992",
   },
   {
+    id: 2,
     title: "faire des trucs",
     completed: true,
-    date: 29051992,
+    date: "29/05/1992",
   },
   {
+    id: 3,
     title: "une nouvelle tache",
     completed: false,
-    date: 29051992,
+    date: "29/05/1992",
   },
 ]);
+const newTodo = ref("");
+const onlyDone = ref(false);
 
-var newTask = ref("");
-const isDone = true;
-
-const addTask = () => {
-  console.log(newTask);
-  console.log(todolist);
+function addTodo() {
   todolist.value.push({
-    title: newTask.value,
+    id: todolist.value.length + 1,
+    title: newTodo.value,
     completed: false,
-    date: Date.now(),
-  });
-  newTask.value = "";
-};
-
+    date: new Date().toLocaleDateString(),
+  })
+  newTodo.value = "";
+}
 </script>
 
 <style>
-.option-bar {
-  display: flex;
-  justify-content: space-around;
-  background-color: red;
+.done {
+  text-decoration: line-through;
+  opacity: 0.6;
 }
 
-.list-line {
-  display: flex;
-  justify-content: space-between;
-  list-style: none;
+.list-style {
   flex: 1;
 }
-.todo-done {
-  text-decoration: line-through;
-}
+
 </style>
