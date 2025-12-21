@@ -1,18 +1,14 @@
 <script setup>
-import { ref } from "vue";
+import {ref} from "vue";
 import Enfant from "./Enfant.vue";
 
-const msg = ref("Hello");
 const color = ref("red");
 </script>
 
 <template>
   <h1>Parent</h1>
-  <p :style="{ color: color }">{{ msg }}</p>
+  <p :style="{ color: color }">Hello</p>
 
-  <!-- Deux v-model différents -->
-  <Enfant
-    v-model:messageValue="msg"
-    v-model:colorValue="color"
-  />
+  <!-- v-model avec la syntaxe simplifiée -->
+  <Enfant v-model="color"/>
 </template>

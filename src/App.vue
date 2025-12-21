@@ -1,10 +1,11 @@
 <template>
   <h1>App vue</h1>
-  <!-- <premice></premice> -->
-  <todolist></todolist>
+
+  <WatchMen/>
 </template>
+
 <script setup>
-import premice from "./components/premice.vue";
-import todolist from "./components/todolist.vue";
+import WatchMen from "./components/WatchMen.vue";
 </script>
+
 <style></style>
