@@ -1,11 +1,14 @@
 <template>
-  <h1>App vue</h1>
+  <div class=" flex flex-col justify-center items-center gap-4">
+    <h1>App vue</h1>
 
-  <WatchMen/>
+    <Quiz></Quiz>
+  </div>
+
 </template>
 
 <script setup>
-import WatchMen from "./components/WatchMen.vue";
+import Quiz from "./components/Quiz.vue";
 </script>
 
 <style></style>
