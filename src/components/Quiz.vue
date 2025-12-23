@@ -2,26 +2,54 @@
 
 import ProgressionBar from "./composable/quiz/ProgressionBar.vue";
 import Question from "./composable/quiz/Question.vue";
-import {ref, onMounted} from "vue";
+import Score from "./composable/quiz/Score.vue"
+import {ref, onMounted, customRef} from "vue";
 import jsonData from "../assets/quiz.json";
 
-const data = ref(null);
-const questions = ref([])
+
+const data = ref(jsonData);
 const currentIndex = ref(0)
 const score = ref(0);
-data.value = jsonData;
-console.log("data value =", data.value);
-questions.value = jsonData.questions;
-console.log(questions.value)
+const maxScore = data.value.questions.length;
+const successMessage = data.value.success_message;
+const failureMessage = data.value.failure_message;
+console.log("data :", data.value)
+
+function updateScore() {
+  score.value += 1;
+  console.log("on passe dans le update score" + score.value)
+}
+
+function updateCurrentIndex() {
+  currentIndex.value += 1;
+  console.log("on passe dans le update current index " + currentIndex.value)
+}
+
 </script>
 
 <template>
-  <div class="w-full h-screen flex flex-col justify-items-start items-center gap-4">
+  <div v-if="data && data.questions" class="w-full h-screen flex flex-col justify-items-start items-center gap-4">
     <h1 class="bg-red-300">{{ data.title }}</h1>
-    <ProgressionBar></ProgressionBar>
+    <ProgressionBar :max="maxScore" :progression="currentIndex"></ProgressionBar>
     <div>
-      <Question :question="questions[currentIndex].question" :answers="questions[currentIndex].choices"></Question>
+      <Question
+          v-if="currentIndex < maxScore"
+          :key="currentIndex"
+          :question="data.questions[currentIndex].question"
+          :choices="data.questions[currentIndex].choices"
+          :answer="data.questions[currentIndex].correct_answer"
+          @incrementScore="updateScore"
+          @incrementIndex="updateCurrentIndex"
+      >
+      </Question>
     </div>
+    <Score v-if="currentIndex == maxScore"
+           :score="score"
+           :max-score="maxScore"
+           :success-message="successMessage"
+           :failure-message="failureMessage"
+    >
+    </Score>
   </div>
 </template>
 

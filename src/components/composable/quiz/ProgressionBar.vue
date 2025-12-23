@@ -1,14 +1,22 @@
 <script setup>
-import {ref} from 'vue';
+import {computed} from "vue";
 
-const percent = ref(50);
+
+const props = defineProps({
+  progression: Number,
+  max: Number
+})
+const percent = computed(() => {
+  if (props.max === 0) return 0
+  return Math.round((props.progression / props.max) * 100)
+})
 </script>
 
 <template>
   <div class="flex gap-4">
-    <label for="question"> Question :</label>
-    <progress id="question" max="100" :value="percent"/>
-    <span>{{ percent }}</span>
+    <label for="question"> Progression:</label>
+    <progress id="question" :max="max" :value="progression"/>
+    <span>{{ percent }}%</span>
     <p></p>
   </div>
 </template>
