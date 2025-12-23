@@ -1,8 +1,8 @@
 <script setup>
 
-import ProgressionBar from "./composable/quiz/ProgressionBar.vue";
-import Question from "./composable/quiz/Question.vue";
-import Score from "./composable/quiz/Score.vue"
+import ProgressionBar from "./quiz/ProgressionBar.vue";
+import Question from "./quiz/Question.vue";
+import Score from "./quiz/Score.vue"
 import {ref, onMounted, customRef} from "vue";
 import jsonData from "../assets/quiz.json";
 
